@@ -1,0 +1,230 @@
+{
+  "profile": {
+    "id": "profile",
+    "category": "Personal Profile",
+    "title": "Abinaya S — Overview & Core Identity",
+    "keywords": ["who", "abinaya", "about", "introduce", "profile", "student", "summary", "bio", "background", "location", "karur", "languages", "spoken", "english", "tamil", "tagline"],
+    "content": {
+      "name": "Abinaya S",
+      "headline": "AI & Data Science Student | Aspiring AI/ML Developer | Technology Enthusiast",
+      "tagline": "Beyond a Resume. A Story of Building.",
+      "location": "Karur, Tamil Nadu, India",
+      "spokenLanguages": ["English", "Tamil"],
+      "interests": [
+        "Artificial Intelligence",
+        "Machine Learning",
+        "Software Development",
+        "Practical Problem-Solving",
+        "Collaborative Development",
+        "Continuous Learning"
+      ],
+      "summary": "Abinaya S is an Artificial Intelligence and Data Science undergraduate student with a foundation in Python, Java, problem-solving, and AI application development. She focuses on building practical AI solutions through individual and collaborative projects."
+    }
+  },
+  "education": {
+    "id": "education",
+    "category": "Education",
+    "title": "Academic Qualifications & Scores",
+    "keywords": ["education", "qualification", "academic", "college", "university", "degree", "btech", "b.tech", "vsb", "cgpa", "gpa", "grade", "grades", "marks", "percentage", "score", "school", "kongu", "sslc", "hsc", "10th", "12th", "2024", "2028"],
+    "content": {
+      "currentDegree": {
+        "degree": "B.Tech Artificial Intelligence and Data Science",
+        "institution": "V.S.B. Engineering College",
+        "period": "2024–2028",
+        "cgpa": "8.60"
+      },
+      "schooling": {
+        "institution": "Kongu Higher Secondary School",
+        "period": "2021–2024",
+        "sslc": "88.6%",
+        "hsc": "86%"
+      }
+    }
+  },
+  "skills_programming": {
+    "id": "skills_programming",
+    "category": "Technical Skills — Programming",
+    "title": "Programming Languages",
+    "keywords": ["programming", "languages", "coding", "code", "python", "java", "c++", "cpp", "oop", "skills", "technical"],
+    "content": {
+      "items": ["Python", "Java", "C++"],
+      "details": {
+        "Python": "Used across AI/ML pipelines, Flask & FastAPI backends, computer vision (OpenCV, MediaPipe, TensorFlow/Keras), and NetworkX graph scheduling.",
+        "Java": "Used for object-oriented programming, data structures, and structured problem solving.",
+        "C++": "Used for foundational programming, logic building, and academic problem solving."
+      }
+    }
+  },
+  "skills_web": {
+    "id": "skills_web",
+    "category": "Technical Skills — Web Development",
+    "title": "Web Development Technologies",
+    "keywords": ["web", "frontend", "html", "css", "javascript", "js", "typescript", "react", "ui", "website", "skills", "technical"],
+    "content": {
+      "items": ["HTML", "CSS", "JavaScript"],
+      "projectExtensions": ["TypeScript", "React 19", "Vite", "Flask", "FastAPI"],
+      "summary": "Core web skills include HTML, CSS, and JavaScript, extended in project builds with React 19, TypeScript, Flask, and FastAPI."
+    }
+  },
+  "skills_database": {
+    "id": "skills_database",
+    "category": "Technical Skills — Database",
+    "title": "Database Technologies",
+    "keywords": ["database", "db", "dbms", "sql", "mysql", "sqlite", "query", "queries", "schema", "relational", "skills", "technical"],
+    "content": {
+      "items": ["SQL", "MySQL"],
+      "projectExtensions": ["SQLite", "SQLAlchemy"],
+      "summary": "Abinaya knows SQL and MySQL (reinforced by her NPTEL Database Management System certification) and has applied relational schemas using SQLite in Sign Speak AI 2.0 and SQLAlchemy in the Academic Project Planning Agent."
+    }
+  },
+  "skills_ai_ds": {
+    "id": "skills_ai_ds",
+    "category": "Technical Skills — AI & Data Science",
+    "title": "Artificial Intelligence & Data Science",
+    "keywords": ["ai", "ml", "machine", "learning", "data", "science", "analysis", "analytics", "nlp", "natural", "language", "processing", "deep", "computer", "vision", "tensorflow", "keras", "mediapipe", "opencv", "skills", "technical"],
+    "content": {
+      "items": ["Machine Learning", "Data Analysis", "Natural Language Processing (NLP)"],
+      "frameworksUsedInProjects": ["TensorFlow / Keras", "MediaPipe", "OpenCV", "NetworkX"],
+      "summary": "Core AI & Data Science skills include Machine Learning, Data Analysis, and NLP, applied in real-time gesture recognition, academic DAG/CPM scheduling, and industrial digital twin exploration."
+    }
+  },
+  "skills_tools": {
+    "id": "skills_tools",
+    "category": "Technical Skills — Tools",
+    "title": "Development & Productivity Tools",
+    "keywords": ["tools", "software", "github", "git", "vs", "vscode", "code", "excel", "spreadsheet", "ide", "skills", "technical"],
+    "content": {
+      "items": ["GitHub", "VS Code", "Excel"],
+      "summary": "Uses GitHub for version control and project repositories, VS Code as primary development environment, and Excel for structured tabular analysis and schedule exports."
+    }
+  },
+  "skills_additional": {
+    "id": "skills_additional",
+    "category": "Additional Skills",
+    "title": "Typing & Bilingual Communication Skills",
+    "keywords": ["additional", "extra", "typing", "typewriting", "english", "tamil", "junior", "senior", "bilingual", "other"],
+    "content": {
+      "items": ["English and Tamil Typing – Junior and Senior levels"],
+      "spokenLanguages": ["English", "Tamil"],
+      "summary": "Certified in both English and Tamil Typing at Junior and Senior levels, alongside bilingual proficiency in English and Tamil."
+    }
+  },
+  "project_sign_speak": {
+    "id": "project_sign_speak",
+    "category": "Project 1",
+    "title": "Sign Speak AI 2.0",
+    "keywords": ["sign", "speak", "sign-speak", "gesture", "hand", "deaf", "mute", "speech", "tts", "webcam", "mediapipe", "tensorflow", "keras", "flask", "opencv", "sqlite", "vision", "project", "projects", "first", "one"],
+    "content": {
+      "name": "Sign Speak AI 2.0",
+      "ownership": "Individual Project",
+      "github": "https://github.com/Abinaya2006382/Sign-Speak-AI-2.0",
+      "description": "AI-based sign-language communication assistance using computer vision and deep learning models for real-time recognition, dual-hand gesture detection, multilingual speech translation, and text-to-speech.",
+      "architecture": "Webcam captures live video frames -> MediaPipe extracts 21 hand landmarks (63 coordinate features) via OpenCV -> TensorFlow/Keras neural classifier predicts the gesture -> Flask REST API delivers text, multilingual translation, and text-to-speech output -> SQLite persists gesture history.",
+      "techStack": ["Python", "TensorFlow", "Keras", "MediaPipe", "OpenCV", "Flask", "HTML", "CSS", "JavaScript", "SQLite", "pyttsx3", "Docker"],
+      "supportedGestures": ["Hello", "Bye", "Good Morning", "Help", "I Love You", "No", "Sorry", "Thank You", "Thumbs Up", "Thumbs Down", "Welcome", "Yes"]
+    }
+  },
+  "project_academic_agent": {
+    "id": "project_academic_agent",
+    "category": "Project 2",
+    "title": "Academic Project Planning and Milestone Reasoning Agent",
+    "keywords": ["academic", "planning", "milestone", "reasoning", "agent", "dag", "cpm", "critical", "path", "topological", "schedule", "rubric", "fastapi", "networkx", "react", "typescript", "project", "projects", "second", "two"],
+    "content": {
+      "name": "Academic Project Planning and Milestone Reasoning Agent",
+      "ownership": "Individual Project",
+      "github": "https://github.com/Abinaya2006382/Academic-Project-Planning-Agent",
+      "description": "An AI agent designed for academic project planning, dependency-aware milestone generation, task organization, and milestone tracking.",
+      "architecture": "React 19 + TypeScript + Vite UI (with React Flow DAG graphs and Recharts dashboards) -> FastAPI + Pydantic v2 backend -> NetworkX DAG topological sorting, cycle detection, Critical Path Method (CPM) slack calculations, 3-day delay shock cascade simulations, and academic review rubric mapping.",
+      "techStack": ["React 19", "TypeScript", "Vite", "React Flow", "Recharts", "jsPDF", "Python", "FastAPI", "NetworkX", "Pydantic v2", "SQLAlchemy", "Pytest"]
+    }
+  },
+  "project_oil_twin": {
+    "id": "project_oil_twin",
+    "category": "Project 3",
+    "title": "OIL-TWIN AI",
+    "keywords": ["oil", "twin", "oil-twin", "oiltwin", "industrial", "digital", "oilfield", "monitoring", "prediction", "optimization", "collaborative", "team", "group", "project", "projects", "third", "three"],
+    "content": {
+      "name": "OIL-TWIN AI",
+      "ownership": "Collaborative Team Project (Abinaya contributed collaboratively as part of the team; she does not claim sole ownership)",
+      "github": "https://github.com/Akil-Ai/Oil-Twin-Ai",
+      "description": "AI-based industrial digital twin for oilfield monitoring, prediction, and optimization.",
+      "techStack": ["Python", "Machine Learning", "Data Analysis", "Digital Twin Concepts"]
+    }
+  },
+  "experience": {
+    "id": "experience",
+    "category": "Experience & Internships",
+    "title": "Internship Experience",
+    "keywords": ["experience", "internship", "intern", "cybernaut", "codec", "work", "industry", "exposure", "role", "job"],
+    "content": {
+      "internships": [
+        {
+          "role": "AI/ML Intern",
+          "organization": "Cybernaut",
+          "details": "Practical exposure to AI/ML concepts and project-oriented technical activities."
+        },
+        {
+          "role": "Artificial Intelligence Intern",
+          "organization": "Codec Technologies Pvt. Ltd.",
+          "details": "AICTE & ICAC Approved AI internship credential listed under certifications."
+        }
+      ]
+    }
+  },
+  "achievements": {
+    "id": "achievements",
+    "category": "Achievements & Recognition",
+    "title": "Competitions & Hackathon Recognition",
+    "keywords": ["achievement", "achievements", "award", "awards", "prize", "recognition", "paper", "presentation", "cit", "coimbatore", "hackfusion", "2026", "hackathon", "finale", "shortlisted"],
+    "content": {
+      "items": [
+        "Secured 2nd Prize in Paper Presentation at Coimbatore Institute of Technology (CIT).",
+        "HackFusion 2026 – Team shortlisted for Grand Finale."
+      ]
+    }
+  },
+  "certifications": {
+    "id": "certifications",
+    "category": "Certifications",
+    "title": "Verified Certifications & Courses",
+    "keywords": ["certification", "certifications", "certificate", "certificates", "course", "courses", "nptel", "nasscom", "futureskills", "salesforce", "trailhead", "agentblazer", "codec", "iot", "nlp", "dbms", "silver"],
+    "content": {
+      "items": [
+        "Deep Learning for Natural Language Processing – NPTEL",
+        "Database Management System – NPTEL",
+        "Data Science for Engineers – NPTEL",
+        "Introduction to IoT and Digital Transformation (Silver Category) – NASSCOM FutureSkills Prime",
+        "AgentBlazer Champion 2026 – Salesforce Trailhead",
+        "Artificial Intelligence Intern – Codec Technologies Pvt. Ltd. (AICTE & ICAC Approved)"
+      ]
+    }
+  },
+  "differentiators": {
+    "id": "differentiators",
+    "category": "Recruiter Fit & Strengths",
+    "title": "What Makes Abinaya Stand Out",
+    "keywords": ["different", "unique", "stand", "standout", "consider", "hire", "recruiter", "recruiters", "strength", "strengths", "strongest", "why", "value", "fit", "special"],
+    "content": {
+      "points": [
+        "End-to-end AI project execution: built Sign Speak AI 2.0 (computer vision + Flask + SQLite + TTS) and Academic Project Planning & Milestone Reasoning Agent (FastAPI + NetworkX DAG/CPM + React 19/TypeScript).",
+        "Collaborative mindset: contributed to OIL-TWIN AI as part of a team and reached the HackFusion 2026 Grand Finale shortlist.",
+        "Solid fundamentals across Python, Java, C++, SQL/MySQL, HTML/CSS/JavaScript, Machine Learning, Data Analysis, and NLP.",
+        "Industry and academic validation: AI/ML Intern at Cybernaut, Codec Technologies AI Intern credential, 8.60 CGPA in B.Tech AI & DS, 2nd Prize at CIT Paper Presentation, and 6 verified certifications (NPTEL, NASSCOM Silver, Salesforce AgentBlazer Champion 2026).",
+        "Distinctive communication precision: English and Tamil typing at both Junior and Senior levels."
+      ]
+    }
+  },
+  "contact": {
+    "id": "contact",
+    "category": "Contact & Links",
+    "title": "How to Connect with Abinaya S",
+    "keywords": ["contact", "email", "mail", "linkedin", "github", "reach", "connect", "link", "links", "resume", "pdf"],
+    "content": {
+      "email": "abinayapasuvai@gmail.com",
+      "linkedin": "https://www.linkedin.com/in/abinaya04",
+      "github": "https://github.com/Abinaya2006382",
+      "location": "Karur, Tamil Nadu, India",
+      "resume": "Original resume PDF is available in the My Resume section for inline preview, full-screen viewing, and direct download."
+    }
+  }
+}
