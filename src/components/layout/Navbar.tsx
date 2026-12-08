@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Command, Menu, Moon, Share2, Sun, X } from 'lucide-react';
-import { useTheme } from '../../context/ThemeContext';
+import { Command, Menu, Share2, X } from 'lucide-react';
 import { PROFILE } from '../../data/portfolioData';
 
 interface NavbarProps {
@@ -21,7 +20,6 @@ const NAV_LINKS = [
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({ onOpenPalette, onOpenShare }) => {
-  const { theme, toggleTheme } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
@@ -109,18 +107,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenPalette, onOpenShare }) =>
             type="button"
             onClick={onOpenShare}
             aria-label="Share portfolio"
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-violet-500/25 bg-violet-500/5 text-slate-700 transition hover:border-violet-500/50 hover:text-violet-600 dark:text-slate-300 dark:hover:text-violet-300"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-violet-500/25 bg-violet-500/5 text-slate-700 transition hover:border-violet-500/50 hover:text-violet-600"
           >
             <Share2 className="h-4 w-4" />
-          </button>
-
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-violet-500/25 bg-violet-500/5 text-slate-700 transition hover:border-violet-500/50 hover:text-violet-600 dark:text-slate-300 dark:hover:text-violet-300"
-          >
-            {theme === 'dark' ? <Sun className="h-4 w-4 text-amber-300" /> : <Moon className="h-4 w-4 text-violet-600" />}
           </button>
 
           <button

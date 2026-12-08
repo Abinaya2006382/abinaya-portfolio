@@ -197,17 +197,17 @@ export const DeveloperTerminalSection: React.FC = () => {
         />
 
         <div
-          className="overflow-hidden rounded-3xl border border-violet-500/35 bg-[#070b1a] text-slate-200 shadow-2xl shadow-violet-950/30"
+          className="overflow-hidden rounded-3xl border border-violet-200 bg-white/95 text-slate-800 shadow-xl shadow-violet-900/5"
           onClick={() => inputRef.current?.focus()}
         >
           {/* Terminal Window Chrome */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-violet-500/20 bg-[#0b1024] px-5 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-violet-200/80 bg-[#f3f1fb] px-5 py-3">
             <div className="flex items-center gap-2">
-              <span className="h-3 w-3 rounded-full bg-rose-500/80" />
-              <span className="h-3 w-3 rounded-full bg-amber-400/80" />
-              <span className="h-3 w-3 rounded-full bg-emerald-400/80" />
-              <span className="ml-3 flex items-center gap-1.5 font-mono text-xs text-slate-400">
-                <TerminalIcon className="h-3.5 w-3.5 text-violet-400" />
+              <span className="h-3 w-3 rounded-full bg-rose-400" />
+              <span className="h-3 w-3 rounded-full bg-amber-400" />
+              <span className="h-3 w-3 rounded-full bg-emerald-400" />
+              <span className="ml-3 flex items-center gap-1.5 font-mono text-xs text-slate-600">
+                <TerminalIcon className="h-3.5 w-3.5 text-violet-600" />
                 abinaya@portfolio:~
               </span>
             </div>
@@ -221,7 +221,7 @@ export const DeveloperTerminalSection: React.FC = () => {
                     e.stopPropagation();
                     runCommand(cmd);
                   }}
-                  className="rounded-md border border-violet-500/25 bg-violet-500/10 px-2 py-0.5 font-mono text-[11px] text-violet-300 transition hover:bg-violet-600 hover:text-white"
+                  className="rounded-md border border-violet-300/80 bg-white px-2 py-0.5 font-mono text-[11px] text-violet-700 transition hover:bg-violet-600 hover:text-white"
                 >
                   {cmd}
                 </button>
@@ -237,11 +237,11 @@ export const DeveloperTerminalSection: React.FC = () => {
             {entries.map((entry) => (
               <div key={entry.id} className="mb-4">
                 <div className="flex items-center gap-2">
-                  <span className="text-violet-400">abinaya@portfolio:~$</span>
-                  <span className="text-sky-300">{entry.command}</span>
+                  <span className="font-semibold text-violet-700">abinaya@portfolio:~$</span>
+                  <span className="font-semibold text-indigo-700">{entry.command}</span>
                 </div>
                 {entry.output && (
-                  <pre className="mt-1.5 whitespace-pre-wrap text-slate-300">{entry.output}</pre>
+                  <pre className="mt-1.5 whitespace-pre-wrap text-slate-700">{entry.output}</pre>
                 )}
               </div>
             ))}
@@ -253,7 +253,7 @@ export const DeveloperTerminalSection: React.FC = () => {
               }}
               className="flex items-center gap-2"
             >
-              <span className="shrink-0 text-violet-400">abinaya@portfolio:~$</span>
+              <span className="shrink-0 font-semibold text-violet-700">abinaya@portfolio:~$</span>
               <input
                 ref={inputRef}
                 value={input}
@@ -261,9 +261,9 @@ export const DeveloperTerminalSection: React.FC = () => {
                 onKeyDown={handleKeyDown}
                 aria-label="Developer terminal command input"
                 placeholder="type a command (e.g. projects)..."
-                className="w-full bg-transparent text-sky-200 placeholder-slate-600 focus:outline-none"
+                className="w-full bg-transparent text-slate-900 placeholder-slate-400 focus:outline-none"
               />
-              <span className="h-4 w-2 animate-pulse bg-violet-400" aria-hidden="true" />
+              <span className="h-4 w-2 animate-pulse bg-violet-600" aria-hidden="true" />
             </form>
           </div>
         </div>

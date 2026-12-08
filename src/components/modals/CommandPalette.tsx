@@ -9,15 +9,12 @@ import {
   FolderGit2,
   GraduationCap,
   Mail,
-  Moon,
   Search,
   Sparkles,
-  Sun,
   Terminal,
   X,
 } from 'lucide-react';
 import { FEATURED_PROJECTS, PROFILE, SKILLS } from '../../data/portfolioData';
-import { useTheme } from '../../context/ThemeContext';
 
 interface CommandPaletteProps {
   open: boolean;
@@ -37,7 +34,6 @@ interface PaletteAction {
 export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, onOpenResumeFullscreen }) => {
   const [query, setQuery] = useState('');
   const navigate = useNavigate();
-  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     if (!open) {
@@ -109,22 +105,11 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, o
         },
       },
       {
-        id: 'util-theme',
-        label: `Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`,
-        hint: 'Theme',
-        group: 'Utilities',
-        icon: theme === 'dark' ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4 text-violet-500" />,
-        run: () => {
-          toggleTheme();
-          onClose();
-        },
-      },
-      {
         id: 'util-email',
         label: `Copy Email (${PROFILE.email})`,
         hint: 'Clipboard',
         group: 'Utilities',
-        icon: <Mail className="h-4 w-4 text-violet-400" />,
+        icon: <Mail className="h-4 w-4 text-violet-500" />,
         run: () => {
           navigator.clipboard?.writeText(PROFILE.email);
           onClose();
@@ -133,7 +118,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, o
     ];
 
     return [...utilityItems, ...projectItems, ...sectionItems, ...skillItems];
-  }, [navigate, onClose, onOpenResumeFullscreen, theme, toggleTheme]);
+  }, [navigate, onClose, onOpenResumeFullscreen]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

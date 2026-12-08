@@ -3,18 +3,14 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   Award,
-  Brain,
   Briefcase,
-  CheckCircle2,
   Code2,
   Compass,
   FileText,
   FolderGit2,
   Lightbulb,
   MessageSquarePlus,
-  RotateCcw,
   Send,
-  XCircle,
 } from 'lucide-react';
 import {
   ACHIEVEMENTS,
@@ -22,26 +18,19 @@ import {
   EXPERIENCES,
   FEATURED_PROJECTS,
   HOW_I_THINK_STEPS,
-  QUIZ_QUESTIONS,
   SKILLS,
 } from '../../data/portfolioData';
 import { SectionHeader } from '../layout/SectionHeader';
 
-type ZoneTab = 'quiz' | 'thinking' | 'world' | 'impression';
+type ZoneTab = 'thinking' | 'world' | 'impression';
 
 export const BeyondPortfolioSection: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<ZoneTab>('quiz');
+  const [activeTab, setActiveTab] = useState<ZoneTab>('thinking');
 
-  // A. Quick Knowledge Challenge state
-  const [qIndex, setQIndex] = useState(0);
-  const [selectedOpt, setSelectedOpt] = useState<number | null>(null);
-  const [score, setScore] = useState(0);
-  const [answeredIds, setAnsweredIds] = useState<Record<string, boolean>>({});
-
-  // B. How I Think active step
+  // How I Think active step
   const [activeStepIdx, setActiveStepIdx] = useState(0);
 
-  // D. Leave Your Impression state
+  // Leave Your Impression state
   const [impName, setImpName] = useState('');
   const [impEmail, setImpEmail] = useState('');
   const [impMessage, setImpMessage] = useState('');
@@ -49,26 +38,6 @@ export const BeyondPortfolioSection: React.FC = () => {
     type: 'idle',
     text: '',
   });
-
-  const currentQ = QUIZ_QUESTIONS[qIndex];
-
-  const handleAnswer = (optIdx: number) => {
-    if (selectedOpt !== null) return;
-    setSelectedOpt(optIdx);
-    if (!answeredIds[currentQ.id]) {
-      setAnsweredIds((prev) => ({ ...prev, [currentQ.id]: true }));
-      if (optIdx === currentQ.correctIndex) {
-        setScore((s) => s + 1);
-      }
-    }
-  };
-
-  const resetQuiz = () => {
-    setQIndex(0);
-    setSelectedOpt(null);
-    setScore(0);
-    setAnsweredIds({});
-  };
 
   const handleImpressionSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -130,16 +99,15 @@ export const BeyondPortfolioSection: React.FC = () => {
         <SectionHeader
           eyebrow="Beyond the Portfolio — Interactive Zone"
           title="Experience How I Think, Solve &amp; Build"
-          subtitle="Four interactive experiences designed to go beyond static bullet points."
+          subtitle="Interactive experiences designed to go beyond static bullet points."
         />
 
         {/* Zone Tabs */}
-        <div className="mb-6 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mb-6 grid gap-2 sm:grid-cols-3">
           {[
-            { id: 'quiz' as ZoneTab, label: 'A. Quick Knowledge Challenge', icon: <Brain className="h-4 w-4" /> },
-            { id: 'thinking' as ZoneTab, label: 'B. How I Think', icon: <Lightbulb className="h-4 w-4" /> },
-            { id: 'world' as ZoneTab, label: 'C. Explore My World', icon: <Compass className="h-4 w-4" /> },
-            { id: 'impression' as ZoneTab, label: 'D. Leave Your Impression', icon: <MessageSquarePlus className="h-4 w-4" /> },
+            { id: 'thinking' as ZoneTab, label: 'How I Think', icon: <Lightbulb className="h-4 w-4" /> },
+            { id: 'world' as ZoneTab, label: 'Explore My World', icon: <Compass className="h-4 w-4" /> },
+            { id: 'impression' as ZoneTab, label: 'Leave Your Impression', icon: <MessageSquarePlus className="h-4 w-4" /> },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -158,87 +126,7 @@ export const BeyondPortfolioSection: React.FC = () => {
         </div>
 
         <div className="glass-panel rounded-3xl p-6 sm:p-8">
-          {/* A. QUICK KNOWLEDGE CHALLENGE */}
-          {activeTab === 'quiz' && (
-            <div>
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <span className="font-mono text-xs font-semibold text-violet-600 dark:text-violet-400">
-                    Question {qIndex + 1} of {QUIZ_QUESTIONS.length} • {currentQ.topic}
-                  </span>
-                  <h3 className="mt-1 font-display text-xl font-bold text-slate-900 dark:text-white">
-                    {currentQ.question}
-                  </h3>
-                </div>
-                <div className="flex items-center gap-3">
-                  <span className="rounded-xl border border-violet-500/30 bg-violet-500/10 px-3 py-1 font-mono text-xs font-semibold text-violet-700 dark:text-violet-200">
-                    Score: {score}/{QUIZ_QUESTIONS.length}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={resetQuiz}
-                    className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-violet-500"
-                  >
-                    <RotateCcw className="h-3.5 w-3.5" /> Reset
-                  </button>
-                </div>
-              </div>
-
-              <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                {currentQ.options.map((opt, idx) => {
-                  const chosen = selectedOpt === idx;
-                  const isRight = idx === currentQ.correctIndex;
-                  let style = 'border-violet-500/20 bg-violet-500/5 hover:border-violet-500/50';
-                  if (selectedOpt !== null) {
-                    if (isRight) style = 'border-emerald-500/60 bg-emerald-500/15';
-                    else if (chosen) style = 'border-rose-500/60 bg-rose-500/10';
-                  }
-
-                  return (
-                    <button
-                      key={opt}
-                      type="button"
-                      disabled={selectedOpt !== null}
-                      onClick={() => handleAnswer(idx)}
-                      className={`flex items-start gap-3 rounded-2xl border p-4 text-left text-sm transition ${style}`}
-                    >
-                      <span className="mt-0.5 font-mono text-xs font-bold text-violet-500">
-                        {String.fromCharCode(65 + idx)}.
-                      </span>
-                      <span className="text-slate-800 dark:text-slate-200">{opt}</span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {selectedOpt !== null && (
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-violet-500/25 bg-violet-500/5 p-4">
-                  <div className="flex items-start gap-2.5">
-                    {selectedOpt === currentQ.correctIndex ? (
-                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-500" />
-                    ) : (
-                      <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-500" />
-                    )}
-                    <p className="text-sm text-slate-700 dark:text-slate-200">{currentQ.explanation}</p>
-                  </div>
-                  {qIndex < QUIZ_QUESTIONS.length - 1 && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setQIndex((i) => i + 1);
-                        setSelectedOpt(null);
-                      }}
-                      className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-violet-600 px-4 py-2 text-xs font-semibold text-white hover:bg-violet-500"
-                    >
-                      Next Question <ArrowRight className="h-3.5 w-3.5" />
-                    </button>
-                  )}
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* B. HOW I THINK */}
+          {/* HOW I THINK */}
           {activeTab === 'thinking' && (
             <div>
               <div className="max-w-3xl">

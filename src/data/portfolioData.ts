@@ -92,7 +92,7 @@ export const PROFILE = {
   heroIntro:
     'I am an Artificial Intelligence and Data Science undergraduate passionate about software engineering, computer vision, and practical AI systems. I enjoy turning real-world challenges into reliable, accessible applications through hands-on building and collaborative teamwork.',
   summary:
-    'AI & Data Science student with a foundation in Python, Java, problem-solving and AI application development. Interested in building practical AI solutions through projects, collaborative development and continuous learning.',
+    'AI & Data Science undergraduate with foundational skills in Python, Java, C++, machine learning, data analysis, and NLP. Experienced in developing AI-driven academic projects and collaborating on technical solutions. Completed an AI/ML internship and participated in innovation and hackathon activities.',
   location: 'Karur, Tamil Nadu, India',
   email: 'abinayapasuvai@gmail.com',
   linkedin: 'https://www.linkedin.com/in/abinaya04',
@@ -670,9 +670,9 @@ export const EXPERIENCES = [
     id: 'cybernaut',
     role: 'AI/ML Intern',
     organization: 'Cybernaut',
-    status: 'Internship Experience',
+    status: 'One month',
     summary:
-      'Completed internship exposure focused on practical Artificial Intelligence and Machine Learning concepts and project-oriented technical activities.',
+      'Completed a one-month AI/ML internship with practical exposure to AI/ML concepts and project-oriented technical activities.',
     highlights: [
       'Practical exposure to core AI and Machine Learning workflows.',
       'Participated in project-oriented technical tasks bridging theory and implementation.',
@@ -784,73 +784,6 @@ export const EDUCATION = [
       'Strong academic performance across SSLC (88.6%) and HSC (86%)',
       'Built disciplined analytical and bilingual English & Tamil typing skills',
     ],
-  },
-];
-
-export interface QuizQuestion {
-  id: string;
-  topic: string;
-  question: string;
-  options: string[];
-  correctIndex: number;
-  explanation: string;
-}
-
-export const QUIZ_QUESTIONS: QuizQuestion[] = [
-  {
-    id: 'q1',
-    topic: 'Computer Vision',
-    question:
-      'In Sign Speak AI 2.0, why extract 21 MediaPipe hand landmarks (63 coordinates) instead of feeding raw RGB webcam pixels directly into a small classifier?',
-    options: [
-      'Raw RGB pixels always require zero preprocessing and generalize better to new lighting',
-      'Geometric landmark coordinates reduce dimensionality and make gesture classification far more invariant to background clutter and lighting changes',
-      'MediaPipe landmarks automatically translate text into Tamil audio without any classifier',
-      '63 coordinates represent 63 separate cameras',
-    ],
-    correctIndex: 1,
-    explanation:
-      'Representing a hand by 21 3D landmarks (63 features) strips away background noise, shirt colors, and lighting variations, letting a compact neural network train faster and generalize more reliably.',
-  },
-  {
-    id: 'q2',
-    topic: 'Algorithms & Scheduling',
-    question:
-      'In a project dependency DAG using the Critical Path Method (CPM), what does "zero slack (float = 0)" on a task mean?',
-    options: [
-      'The task can be skipped without affecting the deadline',
-      'The task has no dependencies at all',
-      'Any delay to that task directly delays the final project completion milestone',
-      'The task takes 0 days to complete',
-    ],
-    correctIndex: 2,
-    explanation:
-      'Tasks on the critical path have zero slack: their earliest and latest start times match, so even a 1-day slip cascades directly into the final deadline—a core idea behind the Academic Project Planning Agent.',
-  },
-  {
-    id: 'q3',
-    topic: 'Databases',
-    question:
-      'Which SQL clause filters grouped aggregate results (such as gesture counts > 5) after a GROUP BY operation?',
-    options: ['WHERE', 'HAVING', 'ORDER BY', 'DISTINCT'],
-    correctIndex: 1,
-    explanation:
-      'WHERE filters individual rows before grouping, whereas HAVING filters aggregated groups produced by GROUP BY.',
-  },
-  {
-    id: 'q4',
-    topic: 'Machine Learning',
-    question:
-      'You train a classification model that achieves 99% accuracy on training data but only 64% on unseen validation data. What is happening and what helps?',
-    options: [
-      'Underfitting — increase model complexity and remove regularization',
-      'Overfitting — use regularization, dropout, cross-validation, or more diverse training samples',
-      'Data leakage in the test set — decrease training epochs to 0',
-      'The learning rate is negative',
-    ],
-    correctIndex: 1,
-    explanation:
-      'A large gap between high training accuracy and low validation accuracy indicates overfitting. Regularization, dropout, early stopping, and diverse validation data help restore generalization.',
   },
 ];
 
